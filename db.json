@@ -1,0 +1,308 @@
+{
+  "post": [
+    {
+      "id": "1",
+      "author_name": "홍길동",
+      "title": "test1",
+      "content": "안녕하세요 🙋‍♀️"
+    },
+    {
+      "id": "2",
+      "author_name": "익명",
+      "title": "test2",
+      "content": "좋은 아침입니다 ~ \n 그냥 죽자...\n\n\n오버플로우?"
+    },
+    {
+      "id": "3",
+      "author_name": "익명",
+      "title": "test3",
+      "content": "날씨가 너무 좋아요 🌞"
+    },
+    {
+      "id": "5",
+      "author_name": "익명",
+      "title": "test5",
+      "content": "🐵🐵"
+    },
+    {
+      "id": "ad5e",
+      "title": "새로운",
+      "content": "게시글을 작성합니당",
+      "author_name": "익명"
+    },
+    {
+      "id": "6d0a",
+      "title": "게시물 테스트",
+      "content": "되나욤?",
+      "author_name": "익명"
+    },
+    {
+      "id": "8635",
+      "title": "왜지",
+      "content": "왜지",
+      "author_name": "익명"
+    },
+    {
+      "id": "350b",
+      "title": "21:05",
+      "content": "게시물 작성\n작성....",
+      "author_name": "익명"
+    }
+  ],
+  "comment": [
+    {
+      "id": "1",
+      "post_id": 1,
+      "author_name": "익명",
+      "content": "댓글 테스트 입니다"
+    },
+    {
+      "id": "2",
+      "post_id": 1,
+      "author_name": "익명",
+      "content": "댓글 테스트 입니다222"
+    },
+    {
+      "id": "3cae",
+      "post_id": 1,
+      "author_name": "익명",
+      "content": "되나염?"
+    },
+    {
+      "id": "8267",
+      "post_id": 1,
+      "author_name": "익명",
+      "content": "댓글...."
+    },
+    {
+      "id": "15e7",
+      "post_id": 2,
+      "author_name": "익명",
+      "content": "야호야호"
+    },
+    {
+      "id": "1834",
+      "post_id": "1",
+      "author_name": "익명",
+      "content": "됐남"
+    }
+  ],
+  "JobCard": [
+    {
+      "id": "4",
+      "title": "일자리 구합니다",
+      "author": "김간병",
+      "unit": "기관",
+      "license": "없음",
+      "affiliation": "있음",
+      "location": "서울 성북구"
+    },
+    {
+      "id": "1",
+      "title": "일자리 구합니다",
+      "author": "홍길동",
+      "unit": "기관",
+      "license": "없음",
+      "affiliation": "있음",
+      "location": "서울 성북구"
+    },
+    {
+      "id": "2",
+      "title": "바로 근무 가능합니다",
+      "author": "김철수",
+      "unit": "개인",
+      "license": "간병사",
+      "affiliation": "없음",
+      "location": "서울 노원구"
+    },
+    {
+      "id": "3",
+      "title": "9월부터 간병 가능합니다",
+      "author": "박땡땡",
+      "unit": "기관",
+      "license": "요양보호사",
+      "affiliation": "있음",
+      "location": "서울 강서구"
+    }
+  ],
+  "nurse": [
+    {
+      "id": 1,
+      "name": "김간병",
+      "age": 48,
+      "gender": "남자",
+      "location": "서울/경기/인천",
+      "introduce": "가족처럼, 최선을 다해 모시겠습니다.",
+      "license": "없음",
+      "career": "1년",
+      "nursingField": "재활, 암, 치매"
+    }
+  ],
+  "user": [
+    {
+      "id": "1",
+      "email": "hong1234",
+      "password": "hkd1234",
+      "name": "홍길동",
+      "code": 0
+    },
+    {
+      "id": 2,
+      "email": "sickness123",
+      "password": "idontknow",
+      "name": "김간병",
+      "code": 1
+    }
+  ],
+  "NursingApplication": [
+    {
+      "id": "1",
+      "nurse": "박간병",
+      "patient": "홍길동",
+      "pay": 100000,
+      "period": "2024.04.01 부터 2025.01.01 까지",
+      "place": "강원대학교병원",
+      "state": 1
+    },
+    {
+      "id": "0db0",
+      "nurse": "김간병",
+      "patient": "홍길동",
+      "pay": 30000,
+      "period": "2024.08.01 부터 2024.08.20 까지",
+      "place": "강원대학교병원",
+      "state": 0
+    },
+    {
+      "id": "f36c",
+      "nurse": "김간병",
+      "patient": "김환자",
+      "pay": 40000,
+      "period": "2023.01.01 부터 20204.01.01 까지",
+      "place": "강원대학교병원",
+      "state": 0
+    },
+    {
+      "id": "aba0",
+      "nurse": "김간병",
+      "patient": "홍길동",
+      "pay": 4000,
+      "period": "2023.01.01 부터 20204.01.01 까지",
+      "place": "강원대학교병원",
+      "state": 0
+    }
+  ],
+  "NursingProposal": [
+    {
+      "id": "1",
+      "nurse": "김간병",
+      "patient": "홍길동",
+      "period": "2024.04.01 부터 2025.01.01 까지",
+      "place": "강원대학교병원",
+      "state": 1
+    },
+    {
+      "id": "b803",
+      "nurse": "김간병",
+      "patient": "김환자",
+      "period": "2024.04.01 부터 2025.01.01 까지",
+      "place": "땡땡병원",
+      "state": 0
+    },
+    {
+      "id": "bb9c",
+      "nurse": "김간병",
+      "patient": "김환자",
+      "period": "2024.04.01 부터 2025.01.01 까지",
+      "place": "땡땡병원",
+      "state": 0
+    }
+  ],
+  "LoggedIn": [
+    {
+      "id": "268e",
+      "email": "",
+      "password": ""
+    },
+    {
+      "id": "9185",
+      "email": "",
+      "password": ""
+    },
+    {
+      "id": "b21f",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "d582",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "d53d",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "0f95",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "de96",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "2ed4",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "b96a",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "eb8e",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "9460",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "cb9b",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "53a2",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "0d64",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "8979",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "6c64",
+      "email": "hong1234",
+      "password": "hkd1234"
+    },
+    {
+      "id": "c93f",
+      "email": "hong1234",
+      "password": "hkd1234"
+    }
+  ]
+}

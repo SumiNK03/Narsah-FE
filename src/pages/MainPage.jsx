@@ -1,18 +1,56 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import "../style/MainPage.css";
 import leafImg from "../img/leaf.png";
+import { baseUrl } from "../config/const";
 import jobOpeningImg from "../img/job_opening.png";
 import jobSearchImg from '../img/job_search.png';
 import linkImg from "../img/link.png";
 
 function MainPage() {
     const [query, setQuery] = useState("");
+    const [isLoggedIn, setIsLoggedIn] = useState(false); // 로그인 상태를 관리하는 상태 변수
+    const [user, setUser] = useState("");
     const navigate = useNavigate();
+
+    useEffect(() => {
+        console.log(document.cookie);
+        fetch(`${baseUrl}/api/user/me`, {
+            method: "POST",
+            credentials: 'include',
+            headers: { "Content-Type": "application/json" }
+        }).then(response => {
+            if (response.status === 200) {
+                setIsLoggedIn(true);
+            } else {
+                throw new Error('Not logged in');
+            }
+        }).catch(error => {
+            console.error("Fetch error: ", error);
+        });
+    }, []);
 
     const handleSearch = (event) => {
         event.preventDefault();
         navigate(`/search?q=${query}`);
+    };
+
+    const handleLogout = () => {
+        fetch(`${baseUrl}/api/user/logout`, {
+            method: "POST",
+            credentials: 'include',
+            headers: { "Content-Type": "application/json" }
+        }).then(response => {
+            if (response.status === 200) {
+                setUser("");
+                setIsLoggedIn(false);
+                navigate('/');
+            } else {
+                throw new Error('Not logged in');
+            }
+        }).catch(error => {
+            console.error("Fetch error: ", error);
+        });
     };
 
     return (
@@ -35,29 +73,42 @@ function MainPage() {
                     </form>
                 </div>
                 <div className='nav'>
-                    <Link className='navElement' to="/login">
-                        LOG IN
-                    </Link>
-                    <Link className='navElement' to="/signup">
-                        SIGN UP
-                    </Link>
-                    <Link className='navElement' to="/user">
-                        USER
-                    </Link>
+                    {isLoggedIn ? (
+                        <>
+                            <button className='navElement' onClick={handleLogout}>
+                                LOGOUT
+                            </button>
+                            <Link className='navElement' to="/user">
+                                USER
+                            </Link>
+                        </>
+                    ) : (
+                        <>
+                            <Link className='navElement' to="/login">
+                                LOG IN
+                            </Link>
+                            <Link className='navElement' to="/signup">
+                                SIGN UP
+                            </Link>
+                            <Link className='navElement' to="/user">
+                                USER
+                            </Link>
+                        </>
+                    )}
                 </div>
                 <div className='orangeLine' />
                 <div className='yellowLine' />
             </div>
             <div className='jobNav'>
                 <Link className='jobElement' to="/jobOpening">
-                    <img className='icon' src={jobOpeningImg} />
-                    <p>구인</p>
-                    <img className='linkImg' src={linkImg} />
+                    <img className='icon' src={jobOpeningImg} alt="Job Opening" />
+                    <p>간병인 구하기</p>
+                    <img className='linkImg' src={linkImg} alt="Link" />
                 </Link>
                 <Link className='jobElement' to="/jobSearch">
-                    <img className='icon' src={jobSearchImg} />
-                    <p>구직</p>
-                    <img className='linkImg' src={linkImg} />
+                    <img className='icon' src={jobSearchImg} alt="Job Search" />
+                    <p>환자 찾기</p>
+                    <img className='linkImg' src={linkImg} alt="Link" />
                 </Link>
             </div>
         </div>

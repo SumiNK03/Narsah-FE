@@ -1,21 +1,23 @@
 import React from 'react';
-import { Link } from "react-router-dom"
+import { Link, Routes, Route } from "react-router-dom"
 import Bar from '../components/Bar';
+import Login from '../components/Login_caregiver';
 import "../style/LogInPage.css"
+import Login_caregiver from '../components/Login_caregiver';
+import Login_patient from '../components/Login_patient';
+import LoginMenu from '../components/LoginMenu';
+
 
 function LogInPage() {
     return (
         <div className='loginPage'>
             <Bar />
-            <div className='content'>
-                <form className='loginForm'>
-                    <h1>LOG IN</h1>
-                    <input type='text' placeholder='ID'/>
-                    <input type='password' placeholder='PASSWORD'/>
-                    <button type='submit'>LOG IN</button>
-                    <br/><p>계정이 없으신가요? </p><Link to='/signup'>회원가입</Link>
-                </form>
-            </div>
+            <Routes>
+                <Route path='' element={<LoginMenu />} />
+                <Route path='/caregiver' element={<Login_caregiver />} />
+                <Route path='/patient' element={<Login_patient />} />
+            </Routes>
+
         </div>
     );
 };

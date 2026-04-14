@@ -109,7 +109,6 @@
 }
 
 .mainPage>.yellow>.nav>.navElement {
-    z-index: 1000;
     display: block;
     width: 100px;
     height: 100px;
@@ -122,11 +121,24 @@
     font-style: normal;
     font-weight: 500;
     font-size: 20px;
+    transition: transform 0.3s;
+}
+
+.mainPage>.yellow>.nav>.navElement:hover {
+    transform: scale(1.2);
+}
+
+.mainPage>.yellow>.nav>.navElement.logoutButton {
+    background-color: #F3FEB8; 
+    color: #FFB22C; 
+    border: none;
 }
 
 .mainPage>.yellow>.nav>.navElement:nth-child(1) {
+    border-color: #F3FEB8;
     background-color: #F3FEB8;
     color: #FFB22C;
+    border: none;
 }
 
 .mainPage>.yellow>.nav>.navElement:nth-child(2) {
@@ -181,13 +193,18 @@
     text-align: center;
     padding-top: 40px;
     text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.mainPage>.jobNav>.jobElement:hover {
+    transform: scale(1.05);
 }
 
 .mainPage>.jobNav>.jobElement>p {
     font-family: 'Pretendard';
     font-style: normal;
     font-weight: 500;
-    font-size: 30px;
+    font-size: 23px;
     line-height: 0px;
     color: #FFB22C;
 }
@@ -195,6 +212,6 @@
 .mainPage>.jobNav>.jobElement>.linkImg {
     position: absolute;
     bottom: 7%;
-    right: 7%;
+    right: 3%;
     z-index: 500;
 }

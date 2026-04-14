@@ -1,20 +1,22 @@
 import React from 'react';
-import { Link } from "react-router-dom"
+import { Link, Routes, Route } from "react-router-dom";
 import Bar from '../components/Bar';
+import Signup from '../components/Signup_caregiver';
 import "../style/SignUpPage.css"
+import SignupMenu from '../components/SignupMenu';
+import Signup_caregiver from '../components/Signup_caregiver';
+import Signup_patient from '../components/Signup_patient';
 
 function SignUpPage() {
     return (
         <div className='signupPage'>
             <Bar />
             <div className='content'>
-                <form className='signupForm'>
-                    <h1>SIGN UP</h1>
-                    <input type='text' placeholder='ID'/>
-                    <input type='password' placeholder='PASSWORD'/>
-                    <button type='submit'>SIGN UP</button>
-                    <br/><p>계정이 있으신가요? </p><Link to='/login'>로그인</Link>
-                </form>
+                <Routes>
+                    <Route path='' element={<SignupMenu/>}/>
+                    <Route path='/caregiver' element={<Signup_caregiver/>}/>
+                    <Route path='/patient' element={<Signup_patient/>}/>
+                </Routes>
             </div>
         </div>
     );
